@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introdução a CSS GRID</title>
+    <style> /* css interno */
+        *{box-sizing: border-box;}
+        body{ margin: 0; padding: 24px; font-family: Arial, Helvetica, sans-serif; color: #222;}
+        h2{margin: 32px 0 8px; font-size: 18px; }
+        code{background: #eef2f7; padding: 2px 6px; border-radius: 4px;}
+        .item{padding: 16px; background: #1e3a5f; color: #fff; text-align: center; border-radius: 6px;}
+        
+        /* A: uma coluna fixa e duas flexíveis */
+        .grade-a{
+            display: grid;
+            grid-template-columns: 200px 1fr 1fr ;
+            gap: 16px;
+        }
+        /* B: proporção com fr (1/4, 2/4, 1/4)*/
+        .grade-b{
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 16px;
+        }
+        /* C: repeat - 4 colunas iguais; os itens restantes geram novas linhas  */
+        .grade-c{
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Exemplo 1  - Colunas, fr e repeat </h1>
+    <h2>A) <code>grid-template-columns: 200px 1fr 1fr</code></h2>
+    <div class="grade-a">
+        <div class="item">200px</div>
+        <div class="item">1fr</div>
+        <div class="item">1fr</div>
+    </div>
+
+    <h2>B) <code>grid-template-columns: 1fr 2fr 1fr</code></h2>
+    <div class="grade-b">
+        <div class="item">1fr</div>
+        <div class="item">2fr</div>
+        <div class="item">1fr</div>
+    </div>
+
+    <h2>c) <code>grid-template-columns: repeat(4,1fr)</code> com 6 itens </h2>
+    <div class="grade-c">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+             <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+    </div>
+</body>
+</html>
