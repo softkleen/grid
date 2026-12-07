@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 4 - Flexbox x Grid na galeria</title>
+    <style>
+         * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; font-family: Arial, Helvetica, sans-serif; color: #222; }
+        h2{ margin: 32px 0 8px; font-size: 18px;}
+        .card{
+            padding: 24px 16px; background: #1e3a5f; color: #fff; border-radius: 6px; text-align: center;
+        }
+        /* Flexbox: a última linha estática  */
+        .com-flex{display: flex; flex-wrap: wrap; gap: 16px;}
+        .com-flex .card{flex: 1 1 200px; }
+        .com-grid{
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Exemplo 4 - Flexbox e Grid na galeria</h1>
+    <p>Arraste a largura da janela e compare a última linha das duas galerias</p>
+    <h2>Flexbox: <code>flex-wrap: wrap</code> + <code>flex: 1 1 200px</code></h2>
+    <div class="com-flex">
+        <div class="card">1</div>
+        <div class="card">2</div>
+        <div class="card">3</div>
+        <div class="card">4</div>
+        <div class="card">5</div>
+        <div class="card">6</div>
+        <div class="card">7</div>
+    </div>
+    <h2>Grid: <code>repeat(auto-fit, minmax(200px, 1fr))</code></h2>
+    <div class="com-grid">
+        <div class="card">1</div>
+        <div class="card">2</div>
+        <div class="card">3</div>
+        <div class="card">4</div>
+        <div class="card">5</div>
+        <div class="card">6</div>
+        <div class="card">7</div>
+    </div>
+</body>
+</html>
